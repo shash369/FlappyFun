@@ -1,20 +1,18 @@
+import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { setAudioModeAsync } from 'expo-audio';
+import GameScreen from './src/screens/GameScreen';
 
 export default function App() {
+  useEffect(() => {
+    // lets the funny voices play even if the iPhone is on silent
+    setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar hidden />
+      <GameScreen />
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
