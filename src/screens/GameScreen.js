@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ImageBackground, StyleSheet, useWindowDimensions } from 'react-native';
 
+import { Score, StartCard, GameOverCard } from '../components/Overlay';
+
 import {
   GRAVITY, JUMP_VELOCITY, PIPE_SPEED, BIRD_SIZE, BIRD_X, MILESTONE_RULES,
 } from '../constants';
@@ -11,7 +13,7 @@ import { hitsPipe, hitsGround } from '../utils/collision';
 import Bird from '../components/Bird';
 import Pipe from '../components/Pipe';
 import Ground from '../components/Ground';
-import { Score, Message } from '../components/Overlay';
+// import { Score, Message } from '../components/Overlay';
 
 const freshGame = (H) => ({
   y: H / 2 - BIRD_SIZE,
@@ -128,7 +130,7 @@ export default function GameScreen() {
         <Bird y={g.y} velocity={g.vy} />
         <Score score={score} />
 
-        {status === 'ready' && (
+        {/* {status === 'ready' && (
           <Message title="How long can you survive?" subtitle="Tap to start" />
         )}
         {status === 'over' && (
@@ -137,7 +139,9 @@ export default function GameScreen() {
             subtitle={`Score: ${score}   Best: ${best}`}
             small="Tap to try again"
           />
-        )}
+        )} */}
+        {status === 'ready' && <StartCard />}
+        {status === 'over' && <GameOverCard score={score} best={best} />}
       </ImageBackground>
     </Pressable>
   );

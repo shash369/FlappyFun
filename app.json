@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "MyGame",
-    "slug": "MyGame",
+    "name": "ChinaMan",
+    "slug": "sam",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,19 +10,31 @@
       "supportsTablet": true
     },
     "android": {
+       "package": "com.shashwat.flappyjoke",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-audio",
+      ["expo-audio", { "microphonePermission": false }],
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c578e984-b688-4dff-afd5-d0b805d255f3"
+      }
+    },
+    "owner": "samwisethebraves-team"
   }
 }
